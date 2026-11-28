@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FeriaConecta · Feria digital de Cochabamba</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="hd">
+      <div class="logo" onclick="go('shop')">Feria<b>Conecta</b></div>
+      <div class="srch">
+        <input id="q" placeholder="Buscar producto, descripción o tienda…" aria-label="Buscar" oninput="S.q=this.value;main()">
+        <select id="cs" aria-label="Categoría" onchange="S.cat=this.value;go('shop')"></select>
+      </div>
+      <button class="btn g" onclick="cartM()">🛒 Carrito<span class="cnt" id="cnt">0</span></button>
+      <span id="sess"></span>
+    </div>
+    <nav id="nav"></nav>
+  </header>
+
+  <main id="app"></main>
+
+  <div class="ov" id="ov" onclick="if(event.target===this)cm()">
+    <div class="md" id="md"></div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
